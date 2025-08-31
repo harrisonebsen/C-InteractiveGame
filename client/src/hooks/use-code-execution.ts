@@ -42,7 +42,11 @@ export function useCodeExecution() {
       const timestamp = new Date().toLocaleTimeString();
       
       if (result.success && result.gameState) {
-        setGameState(result.gameState);
+        const updatedGameState = {
+          ...result.gameState,
+          objects: result.gameState.objects || [],
+        };
+        setGameState(updatedGameState);
         addConsoleMessage({
           timestamp,
           type: 'success',
@@ -96,16 +100,15 @@ export function useCodeExecution() {
   };
 
   const executeCode = async (code: string, lessonId: string) => {
-    const timestamp = new Date().toLocaleTimeString();
-    
-    // Clear previous execution messages
-    addConsoleMessage({
-      timestamp,
-      type: 'info',
-      message: 'Compiling C# code...'
-    });
-
     try {
+      const timestamp = new Date().toLocaleTimeString();
+      
+      // Clear previous execution messages
+      addConsoleMessage({
+        timestamp,
+        type: 'info',
+        message: 'Compiling C# code...'
+      });
       // First, validate syntax locally
       const errors = interpreter.validateSyntax(code);
       
@@ -129,7 +132,11 @@ export function useCodeExecution() {
       // Try local interpretation for immediate feedback
       try {
         const localGameState = interpreter.interpret(code);
-        setGameState(localGameState);
+        const updatedLocalState = {
+          ...localGameState,
+          objects: localGameState.objects || [],
+        };
+        setGameState(updatedLocalState);
         
         addConsoleMessage({
           timestamp,
@@ -138,12 +145,18 @@ export function useCodeExecution() {
         });
       } catch (localError) {
         console.warn('Local interpretation failed:', localError);
+        addConsoleMessage({
+          timestamp,
+          type: 'error',
+          message: `Local interpretation error: ${localError instanceof Error ? localError.message : 'Unknown error'}`
+        });
       }
 
       // Execute on server
       await executionMutation.mutateAsync({ code, lessonId });
       
     } catch (error) {
+      const timestamp = new Date().toLocaleTimeString();
       addConsoleMessage({
         timestamp,
         type: 'error',
