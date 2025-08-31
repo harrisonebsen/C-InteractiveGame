@@ -15,7 +15,7 @@ export default function LessonSidebar({ lessons, selectedLessonId, onLessonSelec
   const intermediateLessons = lessons.filter(l => l.difficulty === "intermediate");
   const advancedLessons = lessons.filter(l => l.difficulty === "advanced");
   
-  const completedLessons = 1; // Mock completed count
+  const completedLessons = 0; // No lessons completed initially
   const totalLessons = lessons.length;
   const progressPercentage = (completedLessons / totalLessons) * 100;
 
@@ -30,7 +30,7 @@ export default function LessonSidebar({ lessons, selectedLessonId, onLessonSelec
 
   const LessonCard = ({ lesson, isFirst }: { lesson: Lesson; isFirst?: boolean }) => {
     const isSelected = lesson.id === selectedLessonId;
-    const isCompleted = isFirst; // Mock completion status
+    const isCompleted = false; // No lessons completed initially
     const isCurrent = lesson.id === selectedLessonId;
     
     let cardClass = "rounded-lg p-4 cursor-pointer transition-colors border ";

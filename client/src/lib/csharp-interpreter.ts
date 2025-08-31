@@ -1,5 +1,6 @@
 // Simple C# to JavaScript interpreter for educational purposes
 export interface GameState {
+  objects: any[];
   playerX: number;
   playerY: number;
   speed: number;
@@ -13,6 +14,7 @@ export class CSharpInterpreter {
 
   interpret(code: string): GameState {
     const gameState: GameState = {
+      objects: [],
       playerX: 50,
       playerY: 50,
       speed: 2,
@@ -75,7 +77,7 @@ export class CSharpInterpreter {
     // Simple simulation of Update method logic
     
     // Look for arithmetic operations in Update method
-    const updateMethodMatch = code.match(/public\s+void\s+Update\s*\(\s*\)\s*{([^}]*)}/s);
+    const updateMethodMatch = code.match(/public\s+void\s+Update\s*\(\s*\)\s*{([^}]*)}/);
     if (!updateMethodMatch) return;
 
     const updateBody = updateMethodMatch[1];
@@ -92,7 +94,7 @@ export class CSharpInterpreter {
     }
 
     // Simulate loop operations on arrays
-    const forLoopMatch = updateBody.match(/for\s*\(\s*int\s+(\w+)\s*=\s*0\s*;\s*\1\s*<\s*(\w+)\.Length\s*;\s*\1\+\+\s*\)\s*{([^}]*)}/s);
+    const forLoopMatch = updateBody.match(/for\s*\(\s*int\s+(\w+)\s*=\s*0\s*;\s*\1\s*<\s*(\w+)\.Length\s*;\s*\1\+\+\s*\)\s*{([^}]*)}/);
     if (forLoopMatch) {
       const [, iterator, arrayName, loopBody] = forLoopMatch;
       const array = this.arrays.get(arrayName);

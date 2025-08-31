@@ -71,7 +71,7 @@ public class GameEngine
     }
 }`,
         instructions: "Welcome to C# Game Development! Your goal is to create a simple moving object. Declare variables for position and make the object move across the screen.",
-        concepts: ["variables", "basic syntax", "methods"]
+        concepts: ["variables", "basic syntax", "methods"] as string[]
       },
       {
         title: "Variables & Movement",
@@ -125,7 +125,7 @@ public class GameEngine
     }
 }`,
         instructions: "Experiment with different variable types and values. Try changing the speed, adding vertical movement, or making the object bounce off walls.",
-        concepts: ["int variables", "arithmetic operators", "assignment"]
+        concepts: ["int variables", "arithmetic operators", "assignment"] as string[]
       },
       {
         title: "Loops & Animation",
@@ -168,13 +168,13 @@ public class GameEngine
     }
 }`,
         instructions: "Learn how to use for loops to handle multiple game objects efficiently.",
-        concepts: ["for loops", "arrays", "iteration"]
+        concepts: ["for loops", "arrays", "iteration"] as string[]
       }
     ];
 
     defaultLessons.forEach(lesson => {
       const id = randomUUID();
-      const fullLesson: Lesson = { ...lesson, id };
+      const fullLesson: Lesson = { ...lesson, id, isLocked: lesson.isLocked ?? true };
       this.lessons.set(id, fullLesson);
     });
   }
@@ -189,7 +189,7 @@ public class GameEngine
 
   async createLesson(insertLesson: InsertLesson): Promise<Lesson> {
     const id = randomUUID();
-    const lesson: Lesson = { ...insertLesson, id };
+    const lesson: Lesson = { ...insertLesson, id, isLocked: insertLesson.isLocked ?? true };
     this.lessons.set(id, lesson);
     return lesson;
   }
@@ -217,7 +217,12 @@ public class GameEngine
       return updated;
     } else {
       const id = randomUUID();
-      const progress: UserProgress = { ...insertProgress, id };
+      const progress: UserProgress = { 
+        ...insertProgress, 
+        id, 
+        isCompleted: insertProgress.isCompleted ?? false,
+        currentCode: insertProgress.currentCode ?? null
+      };
       this.userProgress.set(id, progress);
       return progress;
     }

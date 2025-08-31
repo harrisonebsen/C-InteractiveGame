@@ -26,7 +26,7 @@ export default function CodeEditor({ code, onChange }: CodeEditorProps) {
           if (editorRef.current && !monacoRef.current) {
             // @ts-ignore
             monacoRef.current = window.monaco.editor.create(editorRef.current, {
-              value: code,
+              value: code || '',
               language: 'csharp',
               theme: 'vs-dark',
               automaticLayout: true,
@@ -49,6 +49,9 @@ export default function CodeEditor({ code, onChange }: CodeEditorProps) {
             });
           }
         });
+      } else {
+        // Retry loading if require is not available yet
+        setTimeout(loadMonaco, 100);
       }
     };
 
